@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { background: rgb(255, 255, 255); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: white; font-family: sans-serif; }
+        #start-btn { padding: 20px 40px; font-size: 24px; cursor: pointer; background: #2d5a27; color: white; border: none; border-radius: 10px; }
+        /* Alleen de width hieronder is aangepast van 200px naar 350px */
+        #loader { display: none; width: 350px; } 
+    </style>
+</head>
+<body>
+    <button id="start-btn" onclick="startLoading()">START GAME</button>
+    <img id="loader" src="loader.gif" alt="Loading...">
+
+    <script>
+        function startLoading() {
+            document.getElementById('start-btn').style.display = 'none'; // Weg met de knop
+            document.getElementById('loader').style.display = 'block';   // Toon de gif
+            
+            // Wacht 3 seconden (3000ms) en ga dan naar de dojo
+            setTimeout(() => {
+                window.location.href = 'dojo.html';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

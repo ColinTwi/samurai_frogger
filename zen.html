@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Verander hieronder de src naar de juiste video voor de pagina -->
+    <video autoplay playsinline class="bg-video" id="actionVideo">
+        <source src="zen_sfx_bg.mp4" type="video/mp4">
+    </video>
+
+    <div class="ui-bar">
+        <img src="icon1.png" class="nav-btn" onclick="startAction('eet.html', this, 'icon1')">
+        <img src="icon2.png" class="nav-btn" onclick="startAction('zen.html', this, 'icon2')">
+        <img src="icon3.png" class="nav-btn" onclick="startAction('zwaard.html', this, 'icon3')">
+    </div>
+
+    <script>
+        // Deel 1: Terug naar de dojo als de video klaar is
+        var video = document.getElementById('actionVideo');
+        video.onended = function() {
+            window.location.href = 'dojo.html';
+        };
+
+        // Deel 2: De knoppen-logica met GIF
+        function startAction(url, element, iconName) {
+    // 1. Verander het icoon direct naar de GIF
+    element.src = iconName + '.gif';
+    
+    // 2. We verhogen de wachttijd naar bijvoorbeeld 1200ms (1.2 seconden)
+    // Zo heeft de GIF de tijd om zijn animatie te laten zien 
+    // voordat de browser de nieuwe pagina en video gaat inladen.
+    setTimeout(() => { 
+        window.location.href = url; 
+    }, 1200); 
+}
+    </script>
+</body>
+</html>
